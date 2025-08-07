@@ -1,0 +1,45 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+actor Cajero
+participant GUI
+participant LoanService
+participant BookDAO
+participant MemberDAO
+participant LoanDAO
+
+Cajero -> GUI: Solicita préstamo
+GUI -> MemberDAO: validar miembro
+GUI -> BookDAO: verificar disponibilidad
+GUI -> LoanService: crear préstamo
+LoanService -> LoanDAO: guardar préstamo
+LoanService -> BookDAO: decrementar cantidadDisponible
+GUI <-- LoanService: confirmación
+
+actor Cajero
+participant GUI
+participant LoanService
+participant LoanDAO
+participant FineDAO
+participant BookDAO
+
+Cajero -> GUI: Inicia devolución
+GUI -> LoanDAO: obtener préstamo
+LoanService -> LoanDAO: marcar devolución real
+LoanService -> BookDAO: incrementar cantidadDisponible
+LoanService -> FineDAO: calcular y generar multa si aplica
+GUI <-- LoanService: mostrar resumen y multa
+@enduml
+
+autonumber
+
+== Initialization ==
+
+Alice -> Bob: Authentication Request
+Bob --> Alice: Authentication Response
+
+== Repetition ==
+
+Alice -> Bob: Another authentication Request
+Alice <-- Bob: another authentication Response
+@enduml
